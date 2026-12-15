@@ -1,0 +1,13 @@
+# Render Blueprint: serves the game as a free static site.
+# The finished game is dist/index.html (one self-contained file), so Render has nothing to build.
+# After changing src/game.html, run `python build.py` locally and commit the new dist/index.html.
+services:
+  - type: web
+    name: smart-move-robot-mission
+    runtime: static
+    buildCommand: echo "Nothing to build - dist/index.html is prebuilt"
+    staticPublishPath: ./dist
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
